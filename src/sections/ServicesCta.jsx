@@ -52,7 +52,7 @@ const ServicesCta = () => {
             </div>
 
             <a
-              href="#"
+              href="https://wa.me/6282225532171"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-[#F0F0ED] text-[#0B0B0E] font-sans text-sm font-bold transition-all shadow-lg hover:shadow-xl cursor-pointer group shrink-0"
