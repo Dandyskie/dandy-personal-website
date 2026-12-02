@@ -9,7 +9,8 @@
  *    - Local Component: SocialIcons (GithubIcon, LinkedinIcon)
  * 
  * 2. KONFIGURASI TIMELINE
- *    - Array rekam jejak profesional & edukasi persis tabel pada referensi
+ *    - Array rekam jejak profesional & edukasi persis tabel pJIMPITANKU by Perum BDA
+ada referensi
  * 
  * 3. KOMPONEN UTAMA (CredibilitySection)
  *    - Header: Subtitle Italic "/ Who Am I" + Animated "Pushing Boundaries since 2023"
@@ -122,7 +123,7 @@ const CredibilitySection = () => {
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="mailto:dandyskie@gmail.com"
+                  href="mailto:dandyrw.dev@gmail.com"
                   className="p-2 rounded-full hover:bg-[#E0F2FE] hover:text-[#0284C7] text-[#111111] transition-colors"
                   aria-label="Email"
                 >
@@ -133,7 +134,7 @@ const CredibilitySection = () => {
               {/* Name & Title */}
               <div className="text-right">
                 <p className="font-sans font-bold text-sm text-[#111111]">Dandy Rama Wiguna</p>
-                <p className="font-sans text-xs text-[#707070]">Frontend Developer</p>
+                <p className="font-sans text-xs text-[#707070]">Fullstack Developer</p>
               </div>
             </div>
           </motion.div>

@@ -11,7 +11,7 @@ const NAV_KEYS = [
 ];
 
 const SOCIAL_ITEMS = [
-  { label: 'Instagram', href: 'https://instagram.com' },
+  { label: 'Instagram', href: 'https://instagram.com/dandyskiee' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dandy-rama-wiguna-3575ab370/' },
   { label: 'GitHub', href: 'https://github.com/Dandyskie' },
 ];
@@ -43,7 +43,7 @@ const Footer = () => {
   }, []);
 
   const handleCopyEmail = async () => {
-    const email = 'dandyskie@gmail.com';
+    const email = 'dandyrw.dev@gmail.com';
     try {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(email);
@@ -117,7 +117,7 @@ const Footer = () => {
                 className="group inline-flex items-center gap-3 text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white hover:text-[#38BDF8] transition-colors cursor-pointer border-b border-transparent hover:border-[#38BDF8] pb-1"
                 title="Click to copy email address"
               >
-                <span>dandyskie@gmail.com</span>
+                <span>dandyrw.dev@gmail.com</span>
                 <span className="p-1.5 rounded-lg border border-white/15 bg-white/[0.06] group-hover:bg-white/[0.12] group-hover:border-[#38BDF8]/40 transition-all text-stone-300">
                   {copied ? (
                     <Check className="w-4 h-4 text-emerald-400" />
@@ -186,7 +186,7 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <div>
               <span className="text-base sm:text-lg font-bold text-white tracking-tight font-sans">
-                Dandy.
+                Dandy.dev
               </span>
               <p className="text-xs text-stone-400 font-sans mt-0.5">
                 {t('footer.tagline')}
@@ -196,7 +196,7 @@ const Footer = () => {
             {/* Live Location and Time */}
             <div className="flex items-center gap-2 text-xs text-stone-400 font-sans mt-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Sukoharjo, Central Java - Indonesia</span>
+              <span>Central Java - Indonesia</span>
               <span className="text-stone-600">•</span>
               <span className="text-stone-300 font-mono">{wibTime || '07:20 PM WIB'}</span>
             </div>
@@ -205,7 +205,7 @@ const Footer = () => {
           {/* Copyright & Scroll to Top Button */}
           <div className="flex items-center gap-5 w-full md:w-auto justify-between md:justify-end">
             <p className="text-xs text-stone-500 font-sans">
-              &copy; {new Date().getFullYear()} Dandy Rama | Dandyskie. {t('footer.rights')}
+              &copy; {new Date().getFullYear()} Dandyskie. {t('footer.rights')}
             </p>
             
             <button

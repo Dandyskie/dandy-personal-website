@@ -51,7 +51,7 @@ const ContactSection = () => {
             className="lg:col-span-5 flex flex-col gap-4"
           >
             <a
-              href="mailto:dandyskie@gmail.com"
+              href="mailto:dandyrw.dev@gmail.com"
               className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E8E8E2] hover:border-[#38BDF8]/50 transition-all group"
             >
               <div className="p-2.5 rounded-xl bg-[#E0F2FE] text-[#0284C7] group-hover:scale-105 transition-transform">
@@ -59,7 +59,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <p className="text-xs font-sans text-[#999]">Email</p>
-                <p className="text-sm font-sans font-medium text-[#111]">dandyskie@gmail.com</p>
+                <p className="text-sm font-sans font-medium text-[#111]">dandyrw.dev@gmail.com</p>
               </div>
             </a>
 
