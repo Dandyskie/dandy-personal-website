@@ -32,19 +32,24 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
 import SplashCursor from './components/SplashCursor';
+import Lenis from 'lenis';
+
+let lenisInstance = null;
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
       const element = document.querySelector(hash);
       if (element) {
         const navHeight = 85;
         const targetPos = element.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        if (lenisInstance) lenisInstance.scrollTo(targetPos);
+        else window.scrollTo({ top: targetPos, behavior: 'smooth' });
       }
     }
   }, [pathname, hash]);
@@ -52,7 +57,24 @@ function ScrollToTop() {
   return null;
 }
 
+function useSmoothScroll() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.06,
+      wheelMultiplier: 0.9,
+      smoothWheel: true,
+      syncTouch: false,
+    });
+    lenisInstance = lenis;
+    let id;
+    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
+    id = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(id); lenis.destroy(); lenisInstance = null; };
+  }, []);
+}
+
 function App() {
+  useSmoothScroll();
   const [isMounted] = useState(() => typeof window !== 'undefined');
 
   return (

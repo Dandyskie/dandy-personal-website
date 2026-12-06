@@ -1,16 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Camera } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import BlurText from '../components/BlurText';
 
 const GALLERY_ITEMS = [
-  { id: 1, aspect: 'aspect-[4/3]', span: 'md:col-span-2' },
-  { id: 2, aspect: 'aspect-square', span: 'md:col-span-1' },
-  { id: 3, aspect: 'aspect-square', span: 'md:col-span-1' },
-  { id: 4, aspect: 'aspect-[4/3]', span: 'md:col-span-2' },
-  { id: 5, aspect: 'aspect-[3/4]', span: 'md:col-span-1' },
-  { id: 6, aspect: 'aspect-[3/4]', span: 'md:col-span-1' },
+  { id: 1, src: '/gallery/galleryphoto-1.jpeg', aspect: 'aspect-[4/3]', span: 'col-span-2' },
+  { id: 2, src: '/gallery/galleryphoto-2.jpeg', aspect: 'aspect-square', span: 'col-span-1' },
+  { id: 3, src: '/gallery/galleryphoto-3.jpeg', aspect: 'aspect-square', span: 'col-span-1' },
+  { id: 4, src: '/gallery/galleryphoto-4.jpeg', aspect: 'aspect-[4/3]', span: 'col-span-2' },
+  { id: 5, src: '/gallery/galleryphoto-5.jpeg', aspect: 'aspect-[4/3]', span: 'col-span-2' },
 ];
 
 const GallerySection = () => {
@@ -34,27 +32,25 @@ const GallerySection = () => {
           </p>
         </div>
 
-        {/* Masonry-style Grid Placeholders */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
-            <div
+            <motion.div
               key={item.id}
-              className={`${item.span} ${item.aspect} rounded-2xl bg-[#ECECE4] border border-[#E8E8E2] overflow-hidden flex items-center justify-center group cursor-pointer hover:border-[#38BDF8]/50 transition-all`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.08, duration: 0.5 }}
+              className={`${item.span} ${item.aspect} rounded-2xl bg-[#ECECE4] border border-[#E8E8E2] overflow-hidden group hover:border-[#38BDF8]/50 transition-all`}
             >
-              <BlurText delay={idx * 60} className="w-full h-full flex items-center justify-center">
-                {/* Placeholder state — replace with actual images */}
-                <div className="flex flex-col items-center gap-2 text-[#bbb] group-hover:text-[#999] transition-colors">
-                  <Camera className="w-6 h-6" />
-                  <span className="text-xs font-sans">Photo {item.id}</span>
-                </div>
-              </BlurText>
-            </div>
+              <img
+                src={item.src}
+                alt={`Gallery photo ${item.id}`}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </motion.div>
           ))}
         </div>
-
-        <p className="text-xs font-sans text-[#aaa] mt-6 text-center">
-          Photos coming soon — add your images to <code className="text-[#0284C7]">public/gallery/</code>
-        </p>
 
       </div>
     </section>
